@@ -1,6 +1,7 @@
 const form = document.getElementById("chat-form");
 const input = document.getElementById("message-input");
 const log = document.getElementById("chat-log");
+const tokenCount = document.getElementById("token-count");
 
 function appendMessage(role, text) {
   const div = document.createElement("div");
@@ -34,6 +35,11 @@ form.addEventListener("submit", async (event) => {
 
     const data = await res.json();
     appendMessage("assistant", data.reply);
+    tokenCount.textContent = `Tokens used: ${data.token_count}`;
+
+    
+
+
 
     // TODO (HW1, "token-count display"): if you pick this feature,
     // read a token count from data (once the backend returns one)
