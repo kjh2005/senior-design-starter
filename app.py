@@ -48,7 +48,15 @@ def chat():
     reply = model_client.chat(conversation, system_prompt=system_prompt)
     conversation.append(reply)
 
-    response_payload = {"reply": reply["content"]}
+
+    token_count = sum(
+        len(message["content"].split())
+        for message in conversation
+    )
+    response_payload = {
+        "reply": reply["content"],
+        "token_count" : token_count
+    }
 
     # TODO (HW1, "token-count display"): if you pick this feature,
     # compute a token count for the conversation (a simple whitespace
